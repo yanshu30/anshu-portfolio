@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anshu Yadav | Instructional Designer & E-Learning Developer</title>
+    <meta name="description" content="Instructional Designer, E-Learning Developer, and Mathematics Content Specialist creating engaging digital learning experiences.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            200: '#eaddd7',
+                            300: '#e0cec7',
+                            400: '#d2bab0',
+                            500: '#bfa094',
+                            600: '#a18072',
+                            700: '#97766b',
+                            800: '#846358',
+                            900: '#43302b',
+                        },
+                        accent: {
+                            teal: '#2d9596',
+                            gold: '#c9a227',
+                            slate: '#374151',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --brand-dark: #2d2a26;
+            --brand-warm: #8b7355;
+            --accent-teal: #2d9596;
+            --accent-gold: #c9a227;
+            --bg-light: #faf8f5;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gradient-mesh {
+            background: 
+                radial-gradient(ellipse at 0% 0%, rgba(45, 149, 150, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 100% 0%, rgba(201, 162, 39, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(139, 115, 85, 0.05) 0%, transparent 50%);
+        }
+
+        .card-elevated {
+            background: linear-gradient(145deg, #ffffff 0%, #fdfcfa 100%);
+            box-shadow: 
+                0 1px 3px rgba(45, 42, 38, 0.04),
+                0 4px 12px rgba(45, 42, 38, 0.06),
+                0 12px 28px rgba(45, 42, 38, 0.04);
+        }
+
+        .card-elevated:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 2px 6px rgba(45, 42, 38, 0.06),
+                0 8px 20px rgba(45, 42, 38, 0.08),
+                0 20px 40px rgba(45, 42, 38, 0.06);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand-warm) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2d9596 0%, #237a7b 100%);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(45, 149, 150, 0.35);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--brand-warm);
+            color: var(--brand-warm);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--brand-warm);
+            color: white;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, rgba(45, 149, 150, 0.1) 0%, rgba(139, 115, 85, 0.1) 100%);
+            border: 1px solid rgba(45, 149, 150, 0.2);
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-gold));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-teal);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hero-section {
+            background: linear-gradient(180deg, #fdfcfa 0%, #f8f5f0 100%);
+        }
+
+        .section-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232d9596' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        /* Noise texture overlay */
+        .noise-overlay::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.02;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-brand-200/30">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" class="text-2xl font-bold tracking-tight">
+                    <span class="text-gradient">AY</span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#about" class="nav-link text-brand-700 hover:text-accent-teal font-medium">About</a>
+                    <a href="#experience" class="nav-link text-brand-700 hover:text-accent-teal font-medium">Experience</a>
+                    <a href="#projects" class="nav-link text-brand-700 hover:text-accent-teal font-medium">Projects</a>
+                    <a href="#skills" class="nav-link text-brand-700 hover:text-accent-teal font-medium">Skills</a>
+                    <a href="#certifications" class="nav-link text-brand-700 hover:text-accent-teal font-medium">Certifications</a>
+                    <a href="#contact" class="nav-link text-brand-700 hover:text-accent-teal font-medium">Contact</a>
+                </div>
+                <a href="#contact" class="btn-primary px-5 py-2 rounded-full text-white font-medium text-sm">
+                    Get in Touch
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section relative overflow-hidden" style="padding-top: 100px;">
+        <div class="gradient-mesh absolute inset-0"></div>
+        <div class="section-pattern absolute inset-0 opacity-50"></div>
+        
+        <div class="relative max-w-6xl mx-auto px-6 py-20 md:py-32">
+            <div class="flex flex-col md:flex-row items-center gap-12 md:gap-16">
+                <!-- Photo -->
+                <div class="flex-shrink-0 fade-in">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-br from-accent-teal/20 to-accent-gold/20 rounded-full blur-2xl"></div>
+                        <div class="relative w-56 h-56 md:w-72 md:h-72 rounded-full overflow-hidden border-4 border-white shadow-2xl">
+                            <img 
+                                id="profile-photo"
+                                src="assets/profile.jpg" 
+                                alt="Anshu Yadav - Instructional Designer"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Content -->
+                <div class="flex-1 text-center md:text-left">
+                    <p class="text-accent-teal font-medium tracking-wide uppercase text-sm mb-4 fade-in">
+                        Instructional Designer & E-Learning Developer
+                    </p>
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 fade-in delay-1">
+                        <span class="text-gradient">Anshu Yadav</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-brand-600 leading-relaxed mb-8 max-w-xl fade-in delay-2">
+                        Bridging complex technical concepts and learner-centered design to create engaging, impactful learning experiences.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start fade-in delay-3">
+                        <a href="#projects" class="btn-primary px-8 py-4 rounded-full text-white font-semibold text-lg">
+                            View My Work
+                        </a>
+                        <a href="https://in.linkedin.com/in/y-anshu" target="_blank" class="btn-secondary px-8 py-4 rounded-full font-semibold text-lg flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                            LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white relative">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <p class="text-accent-teal font-medium tracking-wide uppercase text-sm mb-2">About Me</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-gradient">
+                    Transforming Complexity into Clarity
+                </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="text-lg text-brand-700 leading-relaxed mb-6">
+                        I'm an Instructional Designer and Mathematics Content Developer with a Master's degree in Mathematics and a deep passion for STEM education. I specialize in transforming complex technical concepts into structured, engaging learning experiences.
+                    </p>
+                    <p class="text-lg text-brand-700 leading-relaxed mb-6">
+                        Using tools like Articulate Storyline 360, Rise 360, and various e-learning platforms, I create digital learning modules that support effective knowledge transfer. My approach combines pedagogical best practices with modern instructional technologies.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-brand-800">Articulate Storyline 360</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-brand-800">Articulate Rise 360</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-brand-800">STEM Education</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-brand-800">LaTeX</span>
+                        <span class="skill-tag px-4 py-2 rounded-full text-sm font-medium text-brand-800">Python</span>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="card-elevated rounded-2xl p-6 text-center transition-all duration-300">
+                        <div class="text-4xl font-bold text-accent-teal mb-2">3+</div>
+                        <div class="text-brand-600 font-medium">Major Projects</div>
+                    </div>
+                    <div class="card-elevated rounded-2xl p-6 text-center transition-all duration-300">
+                        <div class="text-4xl font-bold text-accent-teal mb-2">M.Sc</div>
+                        <div class="text-brand-600 font-medium">Mathematics</div>
+                    </div>
+                    <div class="card-elevated rounded-2xl p-6 text-center transition-all duration-300">
+                        <div class="text-4xl font-bold text-accent-gold mb-2">∞</div>
+                        <div class="text-brand-600 font-medium">Curiosity</div>
+                    </div>
+                    <div class="card-elevated rounded-2xl p-6 text-center transition-all duration-300">
+                        <div class="text-4xl font-bold text-brand-800 mb-2">100%</div>
+                        <div class="text-brand-600 font-medium">Dedication</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 relative overflow-hidden">
+        <div class="gradient-mesh absolute inset-0"></div>
+        <div class="relative max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <p class="text-accent-teal font-medium tracking-wide uppercase text-sm mb-2">Portfolio</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-gradient">Featured Projects</h2>
+            </div>
+            
+            <div class="grid gap-8">
+                            <!-- Project 1 - Featured -->
+                <div class="project-card card-elevated rounded-3xl p-8 md:p-10 transition-all duration-300 ring-2 ring-accent-teal/20">
+                    <div class="flex flex-col md:flex-row gap-8">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-4 flex-wrap">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-accent-teal/10 text-accent-teal">E-Learning Course</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-600">Articulate Rise 360</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-accent-gold/15 text-accent-gold">★ Live Demo</span>
+                            </div>
+                            <h3 class="text-2xl md:text-3xl font-bold text-brand-900 mb-4">
+                                Information Security & Data Privacy
+                            </h3>
+                            <p class="text-brand-600 leading-relaxed mb-4">
+                                A comprehensive self-paced e-learning course developed using Articulate Rise 360 to introduce learners to information security and data privacy concepts. The course includes structured lessons, real-world examples, and interactive elements to improve learner engagement and retention.
+                            </p>
+                            <p class="text-brand-500 text-sm mb-6">
+                                Designed for corporate compliance training with scenario-based learning and knowledge checks.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-brand-50 text-brand-700">Interactive Design</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-brand-50 text-brand-700">Compliance Training</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-brand-50 text-brand-700">Self-Paced Learning</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-brand-50 text-brand-700">Scenario-Based</span>
+                            </div>
+                            <div class="flex flex-wrap gap-3 mt-4">
+                                <a href="https://360.articulate.com/review/content/2c6f248c-1de6-4a7a-8470-0e6d76ed9229/review" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent-teal text-white font-medium text-sm hover:bg-accent-teal/90 transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    View Course
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card card-elevated rounded-3xl p-8 md:p-10 transition-all duration-300">
+                    <div class="flex flex-col md:flex-row gap-8">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-4 flex-wrap">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-accent-gold/10 text-accent-gold">Mathematics</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-600">Articulate 360</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-accent-teal/10 text-accent-teal">★ Live Demo</span>
+                            </div>
+                            <h3 class="text-2xl md:text-3xl font-bold text-brand-900 mb-4">
+                                Group Theory (Abstract Algebra)
+                            </h3>
+                            <p class="text-brand-600 leading-relaxed mb-4">
+                                An interactive mathematics module introducing fundamental concepts of Group Theory through structured explanations, examples, and practice-based learning. Designed to simplify abstract algebra concepts and support conceptual understanding for higher secondary and undergraduate learners.
+                            </p>
+                            <p class="text-brand-500 text-sm mb-6">
+                                Ideal for students transitioning from concrete mathematics to abstract algebraic thinking.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-brand-50 text-brand-700">STEM Education</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-brand-50 text-brand-700">Conceptual Learning</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-brand-50 text-brand-700">Interactive Modules</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-brand-50 text-brand-700">Abstract Algebra</span>
+                            </div>
+                            <div class="flex flex-wrap gap-3 mt-4">
+                                <a href="https://360.articulate.com/review/content/d90f2964-3c83-4f99-aebf-724a78d4c117/review" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent-teal text-white font-medium text-sm hover:bg-accent-teal/90 transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    View Course
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 - Featured -->
+                <div class="project-card card-elevated rounded-3xl p-8 md:p-10 transition-all duration-300 ring-2 ring-accent-teal/20">
+                    <div class="flex flex-col md:flex-row gap-8">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-4 flex-wrap">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-accent-teal/20 to-accent-gold/20 text-brand-800">Machine Learning</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-600">Python</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-accent-gold/15 text-accent-gold">★ Live Demo</span>
+                            </div>
+                            <h3 class="text-2xl md:text-3xl font-bold text-brand-900 mb-4">
+                                Movie Recommendation System
+                            </h3>
+                            <p class="text-brand-600 leading-relaxed mb-4">
+                                A movie recommendation system demonstrating how data-driven models personalize user experiences. From an instructional design perspective, this project breaks down complex machine learning concepts into structured steps — data preprocessing, feature selection, model logic, and output interpretation.
+                            </p>
+                            <p class="text-brand-500 text-sm mb-4">
+                                Showcases skills in logical structuring, problem analysis, and applying machine learning concepts in an understandable and practical way. Designed learning-oriented technical content aligned with user needs.
+                            </p>
+                            <p class="text-xs text-brand-400 mb-4">
+                                <strong>Role:</strong> Instructional Designer & Content Developer<br>
+                                <strong>Tools:</strong> Python, Machine Learning, Data Analysis
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-brand-50 text-brand-700">Data Analysis</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-brand-50 text-brand-700">Algorithm Design</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-brand-50 text-brand-700">Technical Communication</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-brand-50 text-brand-700">Streamlit</span>
+                            </div>
+                            <div class="flex flex-wrap gap-3 mt-4">
+                                <a href="https://movie-recommendation3098.streamlit.app" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent-teal text-white font-medium text-sm hover:bg-accent-teal/90 transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                    Live Demo
+                                </a>
+                                <a href="https://github.com/yanshu30/Movie-Recommendation" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-brand-300 text-brand-700 font-medium text-sm hover:bg-brand-50 transition-colors">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
+                                    View Code
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 relative overflow-hidden">
+        <div class="gradient-mesh absolute inset-0"></div>
+        <div class="relative max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <p class="text-accent-teal font-medium tracking-wide uppercase text-sm mb-2">Career</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-gradient">Work Experience</h2>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- Experience 1 -->
+                <div class="card-elevated rounded-2xl p-6 md:p-8 transition-all duration-300">
+                    <div class="flex flex-col md:flex-row md:items-start gap-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-accent-teal to-accent-teal/70 flex items-center justify-center text-white font-bold text-lg">
+                                SGI
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+                                <h3 class="text-xl font-bold text-brand-900">Instructional Designer / Content Developer</h3>
+                                <span class="text-sm text-brand-500">Present</span>
+                            </div>
+                            <p class="text-accent-teal font-medium mb-3">Sanjivani Group of Institutes</p>
+                            <ul class="text-brand-600 leading-relaxed space-y-2 text-sm md:text-base">
+                                <li>• Developed curriculum-aligned mathematics content using the ADDIE model (Analysis, Design, Development, Implementation, Evaluation)</li>
+                                <li>• Applied SAM (Successive Approximation Model) for iterative content design and rapid feedback integration</li>
+                                <li>• Created detailed learner personas to tailor instructional strategies based on learner needs and skill levels</li>
+                                <li>• Utilized action mapping techniques to align learning objectives with measurable performance outcomes</li>
+                                <li>• Collaborated with academic teams to ensure pedagogical accuracy and digital-ready learning delivery</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Experience 2 -->
+                <div class="card-elevated rounded-2xl p-6 md:p-8 transition-all duration-300">
+                    <div class="flex flex-col md:flex-row md:items-start gap-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-brand-800 to-brand-600 flex items-center justify-center text-white font-bold text-lg">
+                                TM
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+                                <h3 class="text-xl font-bold text-brand-900">Content Developer</h3>
+                                <span class="text-sm text-brand-500">Oct 2024 – Oct 2025 | Noida, India</span>
+                            </div>
+                            <p class="text-accent-teal font-medium mb-3">Tech Mahindra</p>
+                            <ul class="text-brand-600 leading-relaxed space-y-2 text-sm md:text-base">
+                                <li>• Annotated large-scale mathematics datasets for LLM training (Gemini AI) using structured annotation workflows</li>
+                                <li>• Created training materials for annotation tasks on Crowd Compute portal (EQA Labelling, BookPoint, Compare Solutions)</li>
+                                <li>• Developed SOPs and task guidelines; delivered OJT to train new annotators on platform workflows</li>
+                                <li>• Evaluated AI-generated mathematical solutions for accuracy, reasoning quality, and alignment with learning objectives</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Experience 3 -->
+                <div class="card-elevated rounded-2xl p-6 md:p-8 transition-all duration-300">
+                    <div class="flex flex-col md:flex-row md:items-start gap-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-brand-700 to-brand-500 flex items-center justify-center text-white font-bold text-lg">
+                                CD
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+                                <h3 class="text-xl font-bold text-brand-900">Content Developer</h3>
+                                <span class="text-sm text-brand-500">May 2022 – Sept 2024 | India</span>
+                            </div>
+                            <p class="text-accent-teal font-medium mb-3">Cloudbird Digital Pvt. Ltd.</p>
+                            <ul class="text-brand-600 leading-relaxed space-y-2 text-sm md:text-base">
+                                <li>• Designed curriculum-aligned mathematics modules and assessments for digital platforms including BYJU'S and Brainly</li>
+                                <li>• Applied instructional design principles to create structured, learner-centric explanations and problem-solving frameworks</li>
+                                <li>• Developed outcome-based learning materials using LaTeX while ensuring alignment with pedagogical standards</li>
+                                <li>• Reviewed and optimized content to enhance conceptual clarity and learner engagement</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-white relative">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <p class="text-accent-teal font-medium tracking-wide uppercase text-sm mb-2">Expertise</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-gradient">Core Competencies</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Skill 1 -->
+                <div class="card-elevated rounded-2xl p-6 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-teal/20 to-accent-teal/5 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6 text-accent-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-900 mb-2">Instructional Design</h3>
+                    <p class="text-brand-600">Creating learner-centered experiences using ADDIE, Bloom's Taxonomy, and modern pedagogical frameworks.</p>
+                </div>
+                
+                <!-- Skill 2 -->
+                <div class="card-elevated rounded-2xl p-6 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-gold/20 to-accent-gold/5 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6 text-accent-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-900 mb-2">E-Learning Development</h3>
+                    <p class="text-brand-600">Building interactive courses with Articulate Storyline 360, Rise 360, and other modern authoring tools.</p>
+                </div>
+                
+                <!-- Skill 3 -->
+                <div class="card-elevated rounded-2xl p-6 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-800/20 to-brand-800/5 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6 text-brand-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-900 mb-2">STEM Content Development</h3>
+                    <p class="text-brand-600">Specializing in mathematics and science content with expertise in LaTeX for technical documentation.</p>
+                </div>
+                
+                <!-- Skill 4 -->
+                <div class="card-elevated rounded-2xl p-6 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-teal/20 to-accent-gold/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6 text-brand-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-900 mb-2">LaTeX & Technical Writing</h3>
+                    <p class="text-brand-600">Crafting precise mathematical content and technical documentation with professional formatting.</p>
+                </div>
+                
+                <!-- Skill 5 -->
+                <div class="card-elevated rounded-2xl p-6 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-gold/20 to-brand-800/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6 text-brand-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-900 mb-2">Machine Learning Fundamentals</h3>
+                    <p class="text-brand-600">Understanding ML concepts and translating them into educational content for technical and non-technical learners.</p>
+                </div>
+                
+                <!-- Skill 6 -->
+                <div class="card-elevated rounded-2xl p-6 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-700/20 to-brand-700/5 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6 text-brand-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-900 mb-2">Visual Learning Design</h3>
+                    <p class="text-brand-600">Creating visually engaging learning materials that enhance comprehension and retention.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="py-24 bg-white relative">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <p class="text-accent-teal font-medium tracking-wide uppercase text-sm mb-2">Credentials</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-gradient">Certifications</h2>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="https://drive.google.com/file/d/1NS6Gb-z4fcpESn4c356fK5NWud1v1pwI/view" target="_blank" class="card-elevated rounded-2xl p-6 flex items-center gap-4 hover:scale-105 transition-all duration-300 group max-w-md">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-accent-teal to-accent-teal/70 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <div class="font-bold text-brand-900 group-hover:text-accent-teal transition-colors text-lg">Instructional Design Certificate</div>
+                        <div class="text-sm text-brand-500 mt-1">Professional Certification</div>
+                        <div class="flex items-center gap-1 text-xs text-accent-teal mt-2 font-medium">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            View Certificate
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profiles Section -->
+    <section id="profiles" class="py-20 bg-white relative">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <p class="text-accent-teal font-medium tracking-wide uppercase text-sm mb-2">Connect</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gradient">Profiles & Code</h2>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="https://github.com/yanshu30" target="_blank" class="card-elevated rounded-2xl p-6 flex items-center gap-4 hover:scale-105 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-[#24292e] flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
+                    </div>
+                    <div>
+                        <div class="font-bold text-brand-900 group-hover:text-accent-teal transition-colors">GitHub</div>
+                        <div class="text-sm text-brand-500">@yanshu30</div>
+                    </div>
+                </a>
+                
+                <a href="https://www.kaggle.com/anshuyadav898999" target="_blank" class="card-elevated rounded-2xl p-6 flex items-center gap-4 hover:scale-105 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-[#20BEFF] flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M18.168 6.276c-.015-.036-.048-.072-.084-.108-.06-.048-.12-.072-.18-.072-.18 0-.444.06-.684.18-.264.132-.504.396-.648.72-.18.408-.216.864-.108 1.248.108.36.324.612.612.708.12.036.252.06.384.06.336 0 .672-.156.912-.444.336-.396.456-.912.312-1.344-.084-.252-.24-.492-.492-.648-.012-.012-.024-.036-.012-.06zm-5.7 12.06c-.3.18-.564.396-.78.659-.252.312-.42.62-.504.9-.084.276-.084.528.012.744.072.156.192.276.36.36.228.108.504.144.768.108.324-.048.6-.192.804-.42.288-.312.456-.684.504-1.104.048-.408-.024-.768-.204-1.044-.156-.24-.384-.396-.66-.444-.132-.024-.252-.024-.384.012-.264.048-.528.156-.768.324-.036.024-.072.048-.108.06-.024 0-.036-.012-.024-.036.072-.372.096-.684.072-.936-.036-.36-.156-.6-.36-.684-.12-.048-.252-.036-.396.048-.18.108-.348.276-.48.492-.168.276-.276.576-.324.876-.12.673.052 1.25.45 1.51.24.156.552.229.876.204.372-.024.708-.156.984-.384.343-.288.594-.66.708-1.068.108-.372.096-.744-.024-1.08-.18-.494-.596-.874-1.08-1.05-.132-.048-.264-.072-.396-.084-.228-.024-.468.012-.696.108-.216.096-.408.228-.564.384zm3.564 3.228c-.096-.036-.192-.06-.288-.072-.204-.024-.396.012-.564.108-.168.096-.3.228-.384.396-.18.36-.228.756-.132 1.116.084.312.264.552.504.684.156.084.324.12.492.12.228 0 .456-.06.66-.18.288-.168.516-.42.648-.72.156-.36.18-.744.072-1.08-.12-.372-.396-.636-.768-.732-.072-.048-.144-.084-.228-.12-.012 0-.036-.012-.072-.036v.156c-.024.108-.024.228.072.396.132.216.204.468.204.72 0 .312-.084.6-.252.816-.12.156-.276.264-.456.312-.168.048-.348.048-.504-.012-.216-.084-.372-.264-.444-.528-.072-.264-.048-.552.072-.816.108-.24.276-.444.492-.576.108-.072.216-.12.336-.156.156-.06.3-.108.444-.12.084-.012.168-.024.264-.036.012 0 .036-.012.072-.048V21.504c-.012.024-.036.048-.048.06zm5.4-3.372c-.18-.048-.384-.012-.552.108-.144.108-.264.252-.348.42-.156.288-.24.6-.24.912 0 .252.06.492.18.696.12.192.288.324.492.384.18.048.372.036.54-.048.18-.084.336-.216.456-.396.18-.264.276-.576.276-.888 0-.276-.072-.54-.216-.768-.168-.264-.396-.42-.648-.48-.084-.012-.168-.024-.252-.024-.144.012-.264.048-.384.132-.096.072-.168.168-.228.276-.156.276-.228.588-.204.912.024.264.108.504.252.684.132.168.3.276.492.312.156.036.312.024.456-.036.132-.06.24-.156.312-.276.156-.264.216-.552.168-.828-.06-.276-.192-.492-.396-.612-.108-.072-.228-.132-.36-.156-.084-.024-.168-.036-.252-.048-.072 0-.108.012-.18.084zm-2.52-2.256c-.432-.252-1.02-.144-1.32.264-.144.192-.228.42-.252.672-.024.276.036.54.18.756.156.24.372.396.624.456.168.036.348.036.516-.012.192-.048.372-.144.516-.276.204-.192.336-.444.384-.72.048-.276 0-.54-.144-.768-.12-.192-.288-.336-.504-.396-.18-.048-.372-.048-.528.012-.144.06-.276.144-.396.264-.072.072-.144.156-.228.24-.108.12-.168.24-.18.36z"/></svg>
+                    </div>
+                    <div>
+                        <div class="font-bold text-brand-900 group-hover:text-[#20BEFF] transition-colors">Kaggle</div>
+                        <div class="text-sm text-brand-500">@anshuyadav898999</div>
+                    </div>
+                </a>
+                
+                <a href="https://in.linkedin.com/in/y-anshu" target="_blank" class="card-elevated rounded-2xl p-6 flex items-center gap-4 hover:scale-105 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-[#0077B5] flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </div>
+                    <div>
+                        <div class="font-bold text-brand-900 group-hover:text-[#0077B5] transition-colors">LinkedIn</div>
+                        <div class="text-sm text-brand-500">Anshu Yadav</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 relative overflow-hidden">
+        <div class="gradient-mesh absolute inset-0"></div>
+        <div class="relative max-w-6xl mx-auto px-6">
+            <div class="card-elevated rounded-3xl p-10 md:p-16 text-center">
+                <p class="text-accent-teal font-medium tracking-wide uppercase text-sm mb-2">Let's Connect</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-brand-900 mb-6">
+                    Ready to Create Impactful Learning Experiences?
+                </h2>
+                <p class="text-xl text-brand-600 mb-10 max-w-2xl mx-auto">
+                    Whether you need an e-learning course, instructional content, or STEM curriculum development, I'd love to hear from you.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-10">
+                    <a href="mailto:anshu.yadav@email.com" class="btn-primary px-8 py-4 rounded-full text-white font-semibold text-lg flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        Send an Email
+                    </a>
+                    <a href="https://in.linkedin.com/in/y-anshu" target="_blank" class="btn-secondary px-8 py-4 rounded-full font-semibold text-lg flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        Connect on LinkedIn
+                    </a>
+                </div>
+                
+                <div class="pt-8 border-t border-brand-200">
+                    <p class="text-brand-500 text-sm">
+                        Based in India • Available for remote opportunities worldwide
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-brand-900 text-brand-300">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-center md:text-left">
+                    <p class="text-sm">
+                        © 2026 Anshu Yadav. All rights reserved.
+                    </p>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="https://in.linkedin.com/in/y-anshu" target="_blank" class="text-brand-400 hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                    <a href="https://sites.google.com/view/anshu-instructional-designer-p/home" target="_blank" class="text-brand-400 hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Smooth scroll behavior for anchor links -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
